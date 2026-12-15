@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RENTI | استأجر بسهولة</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f8fc;
+      color: #172033;
+    }
+    header {
+      background: #101d35;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      color: #36d6b0;
+      letter-spacing: 2px;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      margin-right: 18px;
+    }
+    .hero {
+      background: #101d35;
+      color: white;
+      text-align: center;
+      padding: 75px 20px 90px;
+    }
+    .hero h1 { font-size: 38px; margin: 0 0 18px; }
+    .hero p { color: #c4ccda; font-size: 17px; }
+    .search {
+      background: white;
+      max-width: 650px;
+      margin: 30px auto 0;
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      gap: 10px;
+    }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      padding: 13px;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      background: #20c9a5;
+      border: none;
+      padding: 13px 25px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .container { padding: 45px 8%; }
+    .container h2 { font-size: 25px; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+    .category {
+      background: white;
+      padding: 25px 12px;
+      text-align: center;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px #00000008;
+      font-size: 17px;
+    }
+    .category span {
+      display: block;
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+    .about {
+      background: white;
+      text-align: center;
+      padding: 45px 20px;
+      line-height: 1.9;
+    }
+    footer {
+      background: #101d35;
+      color: #c4ccda;
+      text-align: center;
+      padding: 25px;
+    }
+    @media(max-width:600px) {
+      .hero h1 { font-size: 29px; }
+      header { padding: 18px 5%; }
+      header a { margin-right: 8px; font-size: 13px; }
+      .search { flex-direction: column; }
+      .search button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RENTI</div>
+  <nav>
+    <a href="#categories">الأقسام</a>
+    <a href="#about">عن RENTI</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>استأجر ما تحتاجه بسهولة</h1>
+  <p>كل ما تبحث عنه للإيجار في مكان واحد</p>
+  <div class="search">
+    <input type="text" id="searchInput"
+      placeholder="ماذا تريد أن تستأجر؟">
+    <button onclick="searchItems()">ابحث الآن</button>
+  </div>
+</section>
+
+<section class="container" id="categories">
+  <h2>اكتشف أقسامنا</h2>
+  <div class="categories">
+    <div class="category"><span>🚗</span>السيارات</div>
+    <div class="category"><span>🏠</span>العقارات</div>
+    <div class="category"><span>🔧</span>المعدات</div>
+    <div class="category"><span>🎥</span>الأجهزة</div>
+    <div class="category"><span>🎉</span>مستلزمات المناسبات</div>
+    <div class="category"><span>🪑</span>الأثاث</div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>مرحباً بك في RENTI</h2>
+  <p>
+    منصة تجمع بين أصحاب الممتلكات والأشخاص
+    الباحثين عن الاستئجار بطريقة سهلة ومريحة.
+  </p>
+</section>
+
+<footer>
+  © 2026 RENTI - جميع الحقوق محفوظة
+</footer>
+
+<script>
+  function searchItems() {
+    const value = document.getElementById("searchInput").value.trim();
+    if (!value) {
+      alert("اكتب ما تريد استئجاره أولاً");
+      return;
+    }
+    alert("قريباً ستتمكن من البحث عن: " + value);
+  }
+</script>
+
+</body>
+</html>
