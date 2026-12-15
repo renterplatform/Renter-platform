@@ -1,167 +1,197 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RENTI | استأجر بسهولة</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f8fc;
-      color: #172033;
-    }
-    header {
-      background: #101d35;
-      color: white;
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-size: 27px;
-      font-weight: bold;
-      color: #36d6b0;
-      letter-spacing: 2px;
-    }
-    header a {
-      color: white;
-      text-decoration: none;
-      margin-right: 18px;
-    }
-    .hero {
-      background: #101d35;
-      color: white;
-      text-align: center;
-      padding: 75px 20px 90px;
-    }
-    .hero h1 { font-size: 38px; margin: 0 0 18px; }
-    .hero p { color: #c4ccda; font-size: 17px; }
-    .search {
-      background: white;
-      max-width: 650px;
-      margin: 30px auto 0;
-      padding: 10px;
-      border-radius: 12px;
-      display: flex;
-      gap: 10px;
-    }
-    .search input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      padding: 13px;
-      font-size: 16px;
-      outline: none;
-    }
-    button {
-      background: #20c9a5;
-      border: none;
-      padding: 13px 25px;
-      border-radius: 8px;
-      font-size: 15px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .container { padding: 45px 8%; }
-    .container h2 { font-size: 25px; }
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-      gap: 18px;
-      margin-top: 25px;
-    }
-    .category {
-      background: white;
-      padding: 25px 12px;
-      text-align: center;
-      border-radius: 14px;
-      box-shadow: 0 3px 15px #00000008;
-      font-size: 17px;
-    }
-    .category span {
-      display: block;
-      font-size: 35px;
-      margin-bottom: 12px;
-    }
-    .about {
-      background: white;
-      text-align: center;
-      padding: 45px 20px;
-      line-height: 1.9;
-    }
-    footer {
-      background: #101d35;
-      color: #c4ccda;
-      text-align: center;
-      padding: 25px;
-    }
-    @media(max-width:600px) {
-      .hero h1 { font-size: 29px; }
-      header { padding: 18px 5%; }
-      header a { margin-right: 8px; font-size: 13px; }
-      .search { flex-direction: column; }
-      .search button { width: 100%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENTI - منصة التأجير العمانية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#172033}
+header{background:#101d35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:bold;color:#36d6b0;letter-spacing:2px}
+header a{color:white;text-decoration:none}
+.hero{background:#101d35;color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:32px;margin:0 0 15px}
+.hero p{color:#c5cede}
+.search{max-width:650px;margin:25px auto;display:flex;gap:8px}
+input,select,textarea{font:inherit;padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;background:white}
+.search button,button{background:#20c9a5;color:#102033;border:0;border-radius:8px;padding:13px 20px;font-weight:bold;cursor:pointer}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+h2{font-size:23px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{background:white;border:1px solid #e8ebf0;border-radius:12px;padding:17px 5px;text-align:center;cursor:pointer}
+.cat span{display:block;font-size:28px;margin-bottom:7px}
+.cat.active{border:2px solid #20c9a5;background:#edfffa}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.toolbar>*{flex:1;min-width:150px}
+.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border:1px solid #e8ebf0;border-radius:13px;padding:17px}
+.card .emoji{font-size:38px}
+.card h3{margin:10px 0}
+.price{font-size:20px;color:#079b7d;font-weight:bold}
+.muted{color:#788397;font-size:13px}
+.formbox{display:none;background:white;padding:20px;border-radius:14px;margin-top:20px}
+.formbox.show{display:block}
+.formbox label{display:block;margin:13px 0 6px;font-size:14px;font-weight:bold}
+.formbox button{margin-top:15px;width:100%}
+footer{background:#101d35;color:#c5cede;text-align:center;padding:25px;margin-top:40px}
+@media(max-width:550px){.hero h1{font-size:26px}.search{flex-direction:column}.categories{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo">RENTI</div>
-  <nav>
-    <a href="#categories">الأقسام</a>
-    <a href="#about">عن RENTI</a>
-  </nav>
+<div class="logo">RENTI</div>
+<a href="#add" onclick="toggleForm()">+ أضف إعلانك</a>
 </header>
 
 <section class="hero">
-  <h1>استأجر ما تحتاجه بسهولة</h1>
-  <p>كل ما تبحث عنه للإيجار في مكان واحد</p>
-  <div class="search">
-    <input type="text" id="searchInput"
-      placeholder="ماذا تريد أن تستأجر؟">
-    <button onclick="searchItems()">ابحث الآن</button>
-  </div>
+<h1>استأجر ما تحتاجه بسهولة</h1>
+<p>منصة تجمع عروض التأجير في سلطنة عُمان</p>
+<div class="search">
+<input id="search" placeholder="ابحث عن سيارة، شقة، معدات...">
+<button onclick="render()">بحث</button>
+</div>
 </section>
 
-<section class="container" id="categories">
-  <h2>اكتشف أقسامنا</h2>
-  <div class="categories">
-    <div class="category"><span>🚗</span>السيارات</div>
-    <div class="category"><span>🏠</span>العقارات</div>
-    <div class="category"><span>🔧</span>المعدات</div>
-    <div class="category"><span>🎥</span>الأجهزة</div>
-    <div class="category"><span>🎉</span>مستلزمات المناسبات</div>
-    <div class="category"><span>🪑</span>الأثاث</div>
-  </div>
-</section>
+<main class="container">
+<h2>تصفح الأقسام</h2>
+<div class="categories">
+<div class="cat active" onclick="choose('الكل',this)"><span>🏠</span>الكل</div>
+<div class="cat" onclick="choose('السيارات',this)"><span>🚗</span>السيارات</div>
+<div class="cat" onclick="choose('العقارات',this)"><span>🏡</span>العقارات</div>
+<div class="cat" onclick="choose('المعدات',this)"><span>🚜</span>المعدات</div>
+<div class="cat" onclick="choose('الأجهزة',this)"><span>📷</span>الأجهزة</div>
+<div class="cat" onclick="choose('المناسبات',this)"><span>🎉</span>المناسبات</div>
+</div>
 
-<section class="about" id="about">
-  <h2>مرحباً بك في RENTI</h2>
-  <p>
-    منصة تجمع بين أصحاب الممتلكات والأشخاص
-    الباحثين عن الاستئجار بطريقة سهلة ومريحة.
-  </p>
+<div class="toolbar">
+<select id="governorate" onchange="render()">
+<option value="">كل المحافظات</option>
+<option>مسقط</option><option>جنوب الشرقية</option>
+<option>شمال الشرقية</option><option>الداخلية</option>
+<option>ظفار</option><option>شمال الباطنة</option>
+<option>جنوب الباطنة</option><option>الظاهرة</option>
+<option>البريمي</option><option>الوسطى</option><option>مسندم</option>
+</select>
+<select id="sort" onchange="render()">
+<option value="">ترتيب السعر</option>
+<option value="low">الأقل سعراً</option>
+<option value="high">الأعلى سعراً</option>
+</select>
+</div>
+
+<h2>أحدث إعلانات التأجير</h2>
+<div class="listings" id="listings"></div>
+
+<section class="formbox" id="add">
+<h2>أضف إعلانك في RENTI</h2>
+<form id="listingForm">
+<label>عنوان الإعلان</label>
+<input id="title" required placeholder="مثال: سيارة تويوتا للإيجار">
+<label>القسم</label>
+<select id="category" required>
+<option value="السيارات">السيارات</option>
+<option value="العقارات">العقارات</option>
+<option value="المعدات">المعدات</option>
+<option value="الأجهزة">الأجهزة</option>
+<option value="المناسبات">المناسبات</option>
+</select>
+<label>المحافظة</label>
+<select id="place" required>
+<option>مسقط</option><option>جنوب الشرقية</option>
+<option>شمال الشرقية</option><option>الداخلية</option>
+<option>ظفار</option><option>شمال الباطنة</option>
+<option>جنوب الباطنة</option><option>الظاهرة</option>
+<option>البريمي</option><option>الوسطى</option><option>مسندم</option>
+</select>
+<label>نوع المعلن</label>
+<select id="owner">
+<option>فرد</option><option>شركة</option>
+</select>
+<label>السعر بالريال العُماني</label>
+<input id="price" type="number" min="0.1" step="0.1" required placeholder="مثال: 15">
+<label>مدة السعر</label>
+<select id="period">
+<option>لليوم</option><option>للأسبوع</option>
+<option>للشهر</option><option>للمرة الواحدة</option>
+</select>
+<label>رقم التواصل</label>
+<input id="phone" type="tel" required placeholder="رقم الهاتف">
+<label>وصف الإعلان</label>
+<textarea id="description" rows="3" placeholder="اكتب تفاصيل المنتج أو العقار"></textarea>
+<button type="submit">نشر الإعلان التجريبي</button>
+</form>
 </section>
+</main>
 
 <footer>
-  © 2026 RENTI - جميع الحقوق محفوظة
+RENTI © 2026 - منصة التأجير في عُمان
 </footer>
 
 <script>
-  function searchItems() {
-    const value = document.getElementById("searchInput").value.trim();
-    if (!value) {
-      alert("اكتب ما تريد استئجاره أولاً");
-      return;
-    }
-    alert("قريباً ستتمكن من البحث عن: " + value);
-  }
-</script>
+let selected='الكل';
+let ads=JSON.parse(localStorage.getItem('renti_ads')||'[]');
 
+function choose(cat,el){
+selected=cat;
+document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');
+render();
+}
+
+function render(){
+let q=document.getElementById('search').value.trim().toLowerCase();
+let gov=document.getElementById('governorate').value;
+let sort=document.getElementById('sort').value;
+let data=ads.filter(a=>
+(selected==='الكل'||a.category===selected)&&
+(!gov||a.place===gov)&&
+(a.title+a.description).toLowerCase().includes(q)
+);
+if(sort==='low')data.sort((a,b)=>a.price-b.price);
+if(sort==='high')data.sort((a,b)=>b.price-a.price);
+
+document.getElementById('listings').innerHTML=data.length?
+data.map(a=>`
+<div class="card">
+<div class="emoji">${a.category==='السيارات'?'🚗':a.category==='العقارات'?'🏠':a.category==='المعدات'?'🚜':a.category==='الأجهزة'?'📷':'🎉'}</div>
+<h3>${escapeHTML(a.title)}</h3>
+<div class="price">${a.price} ر.ع ${escapeHTML(a.period)}</div>
+<p class="muted">${escapeHTML(a.place)} · ${escapeHTML(a.owner)}</p>
+<p>${escapeHTML(a.description)}</p>
+</div>`).join(''):
+'<p class="muted">لا توجد إعلانات حالياً. كن أول من يضيف إعلاناً!</p>';
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toggleForm(){
+document.getElementById('add').classList.toggle('show');
+}
+
+document.getElementById('listingForm').addEventListener('submit',function(e){
+e.preventDefault();
+let ad={
+title:document.getElementById('title').value,
+category:document.getElementById('category').value,
+place:document.getElementById('place').value,
+owner:document.getElementById('owner').value,
+price:Number(document.getElementById('price').value),
+period:document.getElementById('period').value,
+phone:document.getElementById('phone').value,
+description:document.getElementById('description').value
+};
+ads.unshift(ad);
+localStorage.setItem('renti_ads',JSON.stringify(ads));
+this.reset();
+toggleForm();
+render();
+alert('تمت إضافة الإعلان التجريبي على هذا الجهاز');
+});
+render();
+</script>
 </body>
 </html>
