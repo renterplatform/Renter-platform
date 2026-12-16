@@ -97,6 +97,15 @@ footer{background:#101d35;color:#c5cede;text-align:center;padding:25px;margin-to
 <option value="الأجهزة">الأجهزة</option>
 <option value="المناسبات">المناسبات</option>
 </select>
+  <label>صور الإعلان (حتى 8 صور)</label>
+<input
+  type="file"
+  id="images"
+  accept="image/*"
+  multiple
+  required
+>
+<div id="imagePreview"></div>
 <label>المحافظة</label>
 <select id="place" required>
 <option>مسقط</option><option>جنوب الشرقية</option>
@@ -130,67 +139,172 @@ RENTI © 2026 - منصة التأجير في عُمان
 </footer>
 
 <script>
-let selected='الكل';
-let ads=JSON.parse(localStorage.getItem('renti_ads')||'[]');
+  
+let selected = 'الكل';
+let ads = JSON.parse(localStorage.getItem('renti_ads') || '[]');
+let selectedImages = [];
 
-function choose(cat,el){
-selected=cat;
-document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
-el.classList.add('active');
-render();
+const imageInput = document.getElementById('images');
+const preview = document.getElementById('imagePreview');
+
+function choose(cat, el) {
+  selected = cat;
+  document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  render();
 }
 
-function render(){
-let q=document.getElementById('search').value.trim().toLowerCase();
-let gov=document.getElementById('governorate').value;
-let sort=document.getElementById('sort').value;
-let data=ads.filter(a=>
-(selected==='الكل'||a.category===selected)&&
-(!gov||a.place===gov)&&
-(a.title+a.description).toLowerCase().includes(q)
-);
-if(sort==='low')data.sort((a,b)=>a.price-b.price);
-if(sort==='high')data.sort((a,b)=>b.price-a.price);
+// معاينة الصور والتحقق من العدد
+imageInput.addEventListener('change', function () {
+  selectedImages = Array.from(this.files);
 
-document.getElementById('listings').innerHTML=data.length?
-data.map(a=>`
-<div class="card">
-<div class="emoji">${a.category==='السيارات'?'🚗':a.category==='العقارات'?'🏠':a.category==='المعدات'?'🚜':a.category==='الأجهزة'?'📷':'🎉'}</div>
-<h3>${escapeHTML(a.title)}</h3>
-<div class="price">${a.price} ر.ع ${escapeHTML(a.period)}</div>
-<p class="muted">${escapeHTML(a.place)} · ${escapeHTML(a.owner)}</p>
-<p>${escapeHTML(a.description)}</p>
-</div>`).join(''):
-'<p class="muted">لا توجد إعلانات حالياً. كن أول من يضيف إعلاناً!</p>';
-}
+  if (selectedImages.length > 8) {
+    alert('يمكنك اختيار 8 صور كحد أقصى');
+    this.value = '';
+    selectedImages = [];
+    preview.innerHTML = '';
+    return;
+  }
 
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+  preview.innerHTML = '';
 
-function toggleForm(){
-document.getElementById('add').classList.toggle('show');
-}
+  selectedImages.forEach(file => {
+    if (!file.type.startsWith('image/')) return;
 
-document.getElementById('listingForm').addEventListener('submit',function(e){
-e.preventDefault();
-let ad={
-title:document.getElementById('title').value,
-category:document.getElementById('category').value,
-place:document.getElementById('place').value,
-owner:document.getElementById('owner').value,
-price:Number(document.getElementById('price').value),
-period:document.getElementById('period').value,
-phone:document.getElementById('phone').value,
-description:document.getElementById('description').value
-};
-ads.unshift(ad);
-localStorage.setItem('renti_ads',JSON.stringify(ads));
-this.reset();
-toggleForm();
-render();
-alert('تمت إضافة الإعلان التجريبي على هذا الجهاز');
+    const url = URL.createObjectURL(file);
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'معاينة صورة الإعلان';
+    img.style.cssText =
+      'width:100px;height:85px;object-fit:cover;margin:5px;border-radius:8px';
+
+    preview.appendChild(img);
+  });
 });
+
+// ضغط الصور قبل التخزين
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const img = new Image();
+
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const max = 800;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        resolve(canvas.toDataURL('image/jpeg', 0.65));
+      };
+
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function render() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const gov = document.getElementById('governorate').value;
+  const sort = document.getElementById('sort').value;
+
+  let data = ads.filter(a =>
+    (selected === 'الكل' || a.category === selected) &&
+    (!gov || a.place === gov) &&
+    (a.title + a.description).toLowerCase().includes(q)
+  );
+
+  if (sort === 'low') data.sort((a, b) => a.price - b.price);
+  if (sort === 'high') data.sort((a, b) => b.price - a.price);
+
+  document.getElementById('listings').innerHTML = data.length
+    ? data.map(a => `
+      <div class="card">
+        ${a.images?.length ? `
+          <div class="ad-images">
+            ${a.images.map(src => `
+              <img src="${src}" alt="صورة الإعلان"
+              style="width:100%;max-height:220px;object-fit:cover;border-radius:10px">
+            `).join('')}
+          </div>
+        ` : ''}
+        <h3>${escapeHTML(a.title)}</h3>
+        <div class="price">${a.price} ر.ع ${escapeHTML(a.period)}</div>
+        <p class="muted">${escapeHTML(a.place)} · ${escapeHTML(a.owner)}</p>
+        <p>${escapeHTML(a.description)}</p>
+      </div>
+    `).join('')
+    : '<p class="muted">لا توجد إعلانات حالياً. كن أول من يضيف إعلاناً!</p>';
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+  );
+}
+
+function toggleForm() {
+  document.getElementById('add').classList.toggle('show');
+}
+
+document.getElementById('listingForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (selectedImages.length === 0 || selectedImages.length > 8) {
+    alert('اختر من صورة واحدة إلى 8 صور');
+    return;
+  }
+
+  const button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'جارٍ تجهيز الإعلان...';
+
+  try {
+    const images = await Promise.all(
+      selectedImages.map(compressImage)
+    );
+
+    const ad = {
+      title: document.getElementById('title').value,
+      category: document.getElementById('category').value,
+      place: document.getElementById('place').value,
+      owner: document.getElementById('owner').value,
+      price: Number(document.getElementById('price').value),
+      period: document.getElementById('period').value,
+      phone: document.getElementById('phone').value,
+      description: document.getElementById('description').value,
+      images: images
+    };
+
+    ads.unshift(ad);
+    localStorage.setItem('renti_ads', JSON.stringify(ads));
+
+    this.reset();
+    selectedImages = [];
+    preview.innerHTML = '';
+    toggleForm();
+    render();
+
+    alert('تمت إضافة الإعلان التجريبي بنجاح!');
+  } catch (error) {
+    ads.shift();
+    alert('تعذر حفظ الصور. قد تكون مساحة التخزين غير كافية.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'نشر الإعلان التجريبي';
+  }
+});
+
 render();
 </script>
 </body>
