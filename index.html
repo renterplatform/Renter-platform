@@ -127,6 +127,8 @@ footer{background:#101d35;color:#c5cede;text-align:center;padding:25px;margin-to
 </select>
 <label>رقم التواصل</label>
 <input id="phone" type="tel" required placeholder="رقم الهاتف">
+  <label>رقم واتساب (اختياري)</label>
+<input id="whatsapp" type="tel" placeholder="اتركه فارغاً لاستخدام رقم الهاتف">
 <label>وصف الإعلان</label>
 <textarea id="description" rows="3" placeholder="اكتب تفاصيل المنتج أو العقار"></textarea>
 <button type="submit">نشر الإعلان التجريبي</button>
@@ -242,6 +244,13 @@ function render() {
         <div class="price">${a.price} ر.ع ${escapeHTML(a.period)}</div>
         <p class="muted">${escapeHTML(a.place)} · ${escapeHTML(a.owner)}</p>
         <p>${escapeHTML(a.description)}</p>
+        <a
+  href="https://wa.me/${(a.whatsapp || a.phone).replace(/\D/g,'') }?text=${encodeURIComponent('السلام عليكم، أنا مهتم بإعلان: ' + a.title)}"
+  target="_blank"
+  rel="noopener"
+  style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px">
+  تواصل عبر واتساب
+</a>
       </div>
     `).join('')
     : '<p class="muted">لا توجد إعلانات حالياً. كن أول من يضيف إعلاناً!</p>';
@@ -282,6 +291,7 @@ document.getElementById('listingForm').addEventListener('submit', async function
       price: Number(document.getElementById('price').value),
       period: document.getElementById('period').value,
       phone: document.getElementById('phone').value,
+      whatsapp:document.getElementById('whatsapp').value,
       description: document.getElementById('description').value,
       images: images
     };
